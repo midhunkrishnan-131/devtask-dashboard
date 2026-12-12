@@ -1,0 +1,19 @@
+{
+  "name": "devtask-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Accessible responsive task dashboard with a public REST API",
+  "scripts": {
+    "serve": "python -m http.server 5500",
+    "capture:evidence": "node scripts/capture-evidence.mjs",
+    "audit:lighthouse:mobile": "lighthouse http://localhost:5500 --output=html,json --output-path=./evidence/lighthouse/mobile --form-factor=mobile --screenEmulation.mobile=true --screenEmulation.width=390 --screenEmulation.height=844 --chrome-flags=\"--no-sandbox\"",
+    "audit:lighthouse:desktop": "lighthouse http://localhost:5500 --output=html,json --output-path=./evidence/lighthouse/desktop --form-factor=desktop --chrome-flags=\"--no-sandbox\"",
+    "test": "node scripts/verify-app.mjs",
+    "install:browser": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "lighthouse": "^12.8.2",
+    "@lhci/cli": "^0.15.1"
+  }
+}

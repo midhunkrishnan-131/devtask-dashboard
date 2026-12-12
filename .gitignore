@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
+evidence/**/*.mp4
+evidence/**/*.webm
+node_modules/
+playwright-report/
+test-results/

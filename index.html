@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevTask is an accessible task dashboard for organising, searching and tracking everyday work.">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>DevTask — Task dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main sidebar">
+      <a class="brand" href="#dashboard" aria-label="DevTask home"><span class="brand-mark" aria-hidden="true">D</span><span>devtask<span class="brand-period">.</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link is-active" href="#dashboard" data-view="dashboard"><span aria-hidden="true">▦</span> Dashboard</a>
+        <a class="nav-link" href="#tasks" data-view="tasks"><span aria-hidden="true">☷</span> All tasks <span class="nav-count" id="nav-task-count">—</span></a>
+        <a class="nav-link" href="#add-task" data-view="add-task"><span aria-hidden="true">＋</span> Add a task</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-icon" aria-hidden="true">✦</span><strong>Small steps add up.</strong><p>Keep your focus on what matters today.</p></div><div class="profile"><span class="avatar" aria-hidden="true">MK</span><span><strong>My workspace</strong><small>Personal account</small></span></div></div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark" aria-hidden="true">D</span> devtask<span class="brand-period">.</span></div><div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="page-breadcrumb">Dashboard</strong></div><div class="topbar-right"><span class="connection-indicator"><span class="status-dot" aria-hidden="true"></span><span id="connection-label">Connecting</span></span><span class="avatar top-avatar" aria-label="My workspace">MK</span></div></header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="view is-visible" id="dashboard-view" aria-labelledby="dashboard-title">
+          <div class="page-heading"><div><p class="eyebrow" id="today-label">YOUR OVERVIEW</p><h1 id="dashboard-title">Good to see you<span class="heading-dot">.</span></h1><p class="page-subtitle">A clear view of your work, all in one place.</p></div><a class="button button-primary" href="#add-task"><span aria-hidden="true">＋</span> New task</a></div>
+          <div class="stats-grid" aria-label="Task summary">
+            <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple" aria-hidden="true">▤</span></div><strong class="stat-number" id="stat-total">—</strong><span class="stat-note">In your workspace</span></article>
+            <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green" aria-hidden="true">✓</span></div><strong class="stat-number" id="stat-completed">—</strong><span class="stat-note">Tasks finished</span></article>
+            <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon orange" aria-hidden="true">◷</span></div><strong class="stat-number" id="stat-pending">—</strong><span class="stat-note">Still to do</span></article>
+            <article class="stat-card"><div class="stat-top"><span>Completion</span><span class="stat-icon blue" aria-hidden="true">↗</span></div><strong class="stat-number" id="stat-rate">—</strong><span class="stat-note">Of all your tasks</span></article>
+          </div>
+          <section class="panel recent-panel" aria-labelledby="recent-title"><div class="panel-heading"><div><p class="eyebrow">YOUR WORK</p><h2 id="recent-title">Recent tasks</h2></div><a class="text-link" href="#tasks">View all tasks <span aria-hidden="true">→</span></a></div><div id="recent-list" class="task-list compact-list" aria-live="polite" aria-busy="true"><div class="skeleton-row"><span></span><span></span><i></i></div><div class="skeleton-row"><span></span><span></span><i></i></div><div class="skeleton-row"><span></span><span></span><i></i></div></div></section>
+          <div class="tip-banner"><span class="tip-sparkle" aria-hidden="true">✦</span><div><strong>Make progress visible.</strong><p>Break bigger goals into small tasks you can finish one at a time.</p></div><a href="#add-task" aria-label="Create a task">＋</a></div>
+        </section>
+
+        <section class="view" id="tasks-view" aria-labelledby="tasks-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1 id="tasks-title">All tasks<span class="heading-dot">.</span></h1><p class="page-subtitle">Search, sort and keep track of everything on your list.</p></div><a class="button button-primary" href="#add-task"><span aria-hidden="true">＋</span> New task</a></div>
+          <section class="panel task-manager" aria-label="Task manager">
+            <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search tasks</span><input id="search-input" type="search" placeholder="Search your tasks…" autocomplete="off"></label><label class="filter-control"><span class="visually-hidden">Filter tasks by status</span><select id="status-filter"><option value="all">All statuses</option><option value="pending">To do</option><option value="completed">Completed</option></select></label><label class="filter-control"><span class="visually-hidden">Sort tasks</span><select id="sort-filter"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Title A–Z</option></select></label></div>
+            <div class="list-summary"><span id="results-count">Loading tasks…</span><button class="clear-filters" id="clear-filters" type="button">Clear filters</button></div>
+            <div id="task-list" class="task-list" aria-live="polite" aria-busy="true"><div class="skeleton-row"><span></span><span></span><i></i></div><div class="skeleton-row"><span></span><span></span><i></i></div><div class="skeleton-row"><span></span><span></span><i></i></div><div class="skeleton-row"><span></span><span></span><i></i></div></div>
+          </section>
+        </section>
+
+        <section class="view" id="add-task-view" aria-labelledby="form-title" hidden>
+          <div class="page-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h1 id="form-title">Create a task<span class="heading-dot">.</span></h1><p class="page-subtitle">Add a little detail now, then get straight to it.</p></div></div>
+          <div class="form-layout"><section class="panel form-panel"><form id="task-form" novalidate><div class="form-field"><label for="task-title">Task title <span aria-hidden="true">*</span></label><input id="task-title" name="title" type="text" maxlength="100" placeholder="e.g. Finish the portfolio homepage" required aria-describedby="title-hint title-error"><small id="title-hint" class="field-hint">Keep it clear and actionable (100 characters max).</small><small id="title-error" class="field-error" aria-live="polite"></small></div><div class="form-field"><label for="task-description">Description</label><textarea id="task-description" name="description" rows="4" maxlength="500" placeholder="Add notes or a little context…"></textarea><small class="field-hint">Optional · Up to 500 characters.</small></div><div class="form-row"><div class="form-field"><label for="task-priority">Priority</label><select id="task-priority" name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></div><div class="form-field"><label for="task-due">Due date</label><input id="task-due" name="dueDate" type="date"></div></div><div class="form-actions"><button class="button button-primary" type="submit">Create task <span aria-hidden="true">→</span></button><a class="button button-quiet" href="#tasks">Cancel</a></div><p id="form-status" class="form-status" role="status" aria-live="polite"></p></form></section><aside class="form-aside"><span class="aside-icon" aria-hidden="true">✦</span><h2>One thing at a time.</h2><p>Capture the task, choose a priority and make your next step easier to see.</p><div class="aside-rule"></div><p class="aside-small">Your tasks are saved in this browser, so they’ll be here when you return.</p></aside></div>
+        </section>
+
+        <section class="state-demo-note" aria-label="Developer state preview"><span>QA state preview</span><a href="?state=success">Success</a><a href="?state=empty">Empty</a><a href="?state=error">Error</a><a href="?state=loading">Loading</a><span class="state-note">Remove the query parameter to use the live API.</span></section>
+      </main>
+      <footer class="footer"><span>© <span id="year-label"></span> DevTask</span><span>Built for focused work <span aria-hidden="true">✦</span></span></footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
